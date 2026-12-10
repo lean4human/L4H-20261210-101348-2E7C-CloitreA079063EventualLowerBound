@@ -24,6 +24,30 @@
           "value": "$a(n)-1$ 等于区间 $(p_n,(\\sqrt{p_n}+1)^2]$ 内的素数个数。若该猜想成立，这个计数对所有充分大的 $n$ 都有 $\\sqrt{n}$ 量级的下界，且下界的系数为同一个正常数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the prime is retrieved at index zero. The bound includes n = N. A Lean cutoff can always be raised to at least one. The least-shift predicate excludes equality at the one-unit crossing.",
+        "correspondence": {
+          "conclusion": "The Lean inequality c * Real.sqrt n < cloitreA079063 n gives the strict bound a(n) > c sqrt(n) with the real cast of a(n).",
+          "correspondence": "Replace the one-based prime indices by n - 1 and n + k - 1 in the zero-based enumeration. The infimum is the least shift because the set is nonempty. Taking max(N, 1) gives a positive cutoff for either formulation.",
+          "definitions": "OEIS NAME gives the least shift and OFFSET starts indexing at 1. The frozen definition takes sInf over k > 0 with the same square-root difference strictly greater than one.",
+          "hypotheses": "The prime index starts at one, the shift is positive, and the real c is positive. The universal index satisfies n ≥ N for a single cutoff.",
+          "reviewer": "site-review-sD1w1MWQ1MfiOGGE5ElLvDksiYhPNdxb77X30l5x8uc",
+          "scope": "The target covers the existence claim from the first FORMULA sentence. The suggested c = 0.4 is a specialization. The next sentence gives proposed upper and lower limits, including an independent upper-limit conjecture.",
+          "source_statement": "The first sentence of OEIS A079063 FORMULA asserts that for some c > 0, a(n) exceeds c times the square root of n for all sufficiently large n. The frozen title and statement select that existence claim."
+        },
+        "dependencies": "The frozen file imports Mathlib for primes, enumeration, sInf and real square roots. The fixed TrureTuring theorem belongs to the separate proof submission.",
+        "domains": "Lean uses natural numbers for indices and shifts. The positive index tail and positive shifts coincide with the corresponding integers in the manuscript. The square roots and lower-bound comparison are real.",
+        "evidence": {
+          "audit_sha256": "27ba9bd832158a920f4ff7ad687c1729858b0d22ae033573119767712faa7068",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c9c6b38adcb53c1e469d57848ba38c2b70d71e314df60192e9d4fbc629a17d2"
+        },
+        "nonvacuity": "Unbounded primes supply a qualifying shift at every positive index. Infinitely many positive indices lie on each tail.",
+        "preparer": "site-publication-e46637eb0d4eb9643ff6f716f756f819b421b8f2",
+        "reviewer": "site-review-sD1w1MWQ1MfiOGGE5ElLvDksiYhPNdxb77X30l5x8uc",
+        "source_sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b",
+        "target_digest": "31195399c04ad2d86a111f4a6a21c4ca9820f51d419427f04e2b2e174d29f573"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "e46637eb0d4eb9643ff6f716f756f819b421b8f2",
         "sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31195399c04ad2d86a111f4a6a21c4ca9820f51d419427f04e2b2e174d29f573"
     }
   }

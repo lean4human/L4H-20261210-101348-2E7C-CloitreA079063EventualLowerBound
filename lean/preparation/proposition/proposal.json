@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$. For every integer $n\\ge 1$, let",
+      "id": "one-based-prime-indexing",
+      "lean_fragment": "Real.sqrt (Nat.nth Nat.Prime (n + k - 1)) -\n      Real.sqrt (Nat.nth Nat.Prime (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\min\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}:\\sqrt{p_{n+k}}-\\sqrt{p_n}>1\\bigr\\}.\n$$",
+      "id": "least-positive-shift",
+      "lean_fragment": "noncomputable def cloitreA079063 (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧\n    1 < Real.sqrt (Nat.nth Nat.Prime (n + k - 1)) -\n      Real.sqrt (Nat.nth Nat.Prime (n - 1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum is defined for every $n\\ge 1$ because the primes are unbounded.",
+      "id": "existence-of-minimum",
+      "lean_fragment": "noncomputable def cloitreA079063 (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧\n    1 < Real.sqrt (Nat.nth Nat.Prime (n + k - 1)) -\n      Real.sqrt (Nat.nth Nat.Prime (n - 1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real constant $c>0$ and an integer $N\\ge 1$ such that $a(n)>c\\sqrt{n}$ for every integer $n\\ge N$?",
+      "id": "eventual-strict-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c * Real.sqrt n < cloitreA079063 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e46637eb0d4eb9643ff6f716f756f819b421b8f2",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence claim in the first FORMULA sentence of OEIS A079063 using the least positive shift defined in NAME and the one-based indexing in OFFSET.",
+      "credit": "Benoit Cloitre proposed the conjecture in OEIS A079063, dated 2 February 2003. TrureTuring contributors later formalized its negation in the cited fixed declaration.",
+      "motivation": "The shift is the number of prime indices needed for the square root to increase by more than one. The conjecture asks whether the shift eventually has a lower bound on the square-root scale of the index.",
+      "statement": "Let $p_n$ be the $n$th prime, with $p_1=2$. For every integer $n\\ge 1$, let\n$$\na(n)=\\min\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}:\\sqrt{p_{n+k}}-\\sqrt{p_n}>1\\bigr\\}.\n$$\nDo there exist a real constant $c>0$ and an integer $N\\ge 1$ such that $a(n)>c\\sqrt{n}$ for every integer $n\\ge N$?",
+      "title": "Cloitre’s eventual square-root lower-bound conjecture for OEIS A079063"
+    },
+    "zh": {
+      "contribution": "目标形式化 OEIS A079063 的 FORMULA 首句中正常数存在性的猜想，沿用 NAME 的最小正位移定义及 OFFSET 从一开始的下标。",
+      "credit": "Benoit Cloitre 在署期为 2003 年 2 月 2 日的 OEIS A079063 条目中提出猜想。TrureTuring 贡献者在引证的固定声明中形式化其否定。",
+      "motivation": "这一位移记录素数的平方根首次比当前值大 1 以上时跨过的下标数。猜想问从某个下标起，这一位移是否始终有下标平方根量级的正下界。",
+      "statement": "令 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。对每个整数 $n\\ge 1$，令\n$$\na(n)=\\min\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}:\\sqrt{p_{n+k}}-\\sqrt{p_n}>1\\bigr\\}.\n$$\n是否存在实常数 $c>0$ 和整数 $N\\ge 1$，使每个整数 $n\\ge N$ 都满足 $a(n)>c\\sqrt{n}$？",
+      "title": "Cloitre 的 OEIS A079063 平方根量级渐近下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101348-2E7C-CloitreA079063EventualLowerBound",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the prime is retrieved at index zero. The bound includes n = N. A Lean cutoff can always be raised to at least one. The least-shift predicate excludes equality at the one-unit crossing.",
+    "correspondence": {
+      "conclusion": "The Lean inequality c * Real.sqrt n < cloitreA079063 n gives the strict bound a(n) > c sqrt(n) with the real cast of a(n).",
+      "correspondence": "Replace the one-based prime indices by n - 1 and n + k - 1 in the zero-based enumeration. The infimum is the least shift because the set is nonempty. Taking max(N, 1) gives a positive cutoff for either formulation.",
+      "definitions": "OEIS NAME gives the least shift and OFFSET starts indexing at 1. The frozen definition takes sInf over k > 0 with the same square-root difference strictly greater than one.",
+      "hypotheses": "The prime index starts at one, the shift is positive, and the real c is positive. The universal index satisfies n ≥ N for a single cutoff.",
+      "reviewer": "site-review-sD1w1MWQ1MfiOGGE5ElLvDksiYhPNdxb77X30l5x8uc",
+      "scope": "The target covers the existence claim from the first FORMULA sentence. The suggested c = 0.4 is a specialization. The next sentence gives proposed upper and lower limits, including an independent upper-limit conjecture.",
+      "source_statement": "The first sentence of OEIS A079063 FORMULA asserts that for some c > 0, a(n) exceeds c times the square root of n for all sufficiently large n. The frozen title and statement select that existence claim."
+    },
+    "dependencies": "The frozen file imports Mathlib for primes, enumeration, sInf and real square roots. The fixed TrureTuring theorem belongs to the separate proof submission.",
+    "domains": "Lean uses natural numbers for indices and shifts. The positive index tail and positive shifts coincide with the corresponding integers in the manuscript. The square roots and lower-bound comparison are real.",
+    "nonvacuity": "Unbounded primes supply a qualifying shift at every positive index. Infinitely many positive indices lie on each tail.",
+    "preparer": "site-publication-e46637eb0d4eb9643ff6f716f756f819b421b8f2",
+    "reviewer": "site-review-sD1w1MWQ1MfiOGGE5ElLvDksiYhPNdxb77X30l5x8uc",
+    "source_sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b",
+    "target_digest": "31195399c04ad2d86a111f4a6a21c4ca9820f51d419427f04e2b2e174d29f573"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "A079063, FORMULA, first sentence, beginning “Conjecture: there is a constant c>0”. NAME gives the least-index definition and OFFSET starts the sequence at 1.",
+    "path": "README.md",
+    "prior_credit": "Cloitre proposed the lower bound and suggested c = 0.4. The fixed TrureTuring declaration refutes the existence of any such positive constant. This also excludes the proposed positive lower limit.\n\nCloitre 提出该下界，并建议取 c = 0.4。TrureTuring 的固定 Lean 声明否证了这类正常数的存在性，也排除了原文所提的正下极限。",
+    "revision": "e46637eb0d4eb9643ff6f716f756f819b421b8f2",
+    "sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b"
+  },
+  "source_digest": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b",
+  "sources": {
+    "README.md": {
+      "sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- OEIS A079063, with the first prime indexed by one. -/\nnoncomputable def cloitreA079063 (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧\n    1 < Real.sqrt (Nat.nth Nat.Prime (n + k - 1)) -\n      Real.sqrt (Nat.nth Nat.Prime (n - 1))}\n\n/-- Cloitre's conjectured eventual lower bound from the first sentence of FORMULA. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c * Real.sqrt n < cloitreA079063 n\n",
+    "state": "preparing",
+    "target_digest": "31195399c04ad2d86a111f4a6a21c4ca9820f51d419427f04e2b2e174d29f573"
+  },
+  "target_id": "proposition"
+}
