@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the natural subtraction n - 1 gives zero. The eventual cutoff can be raised to at least one to respect the manuscript domain.",
+      "clause": "one-based-prime-indexing",
+      "conclusion": "At n = 1 the first selected prime is 2. At each positive n the two square roots use the manuscript’s prime indices.",
+      "definitions": "Nat.nth enumerates primes from index zero, so n - 1 and n + k - 1 retrieve the one-based primes p_n and p_{n+k}.",
+      "dependencies": "Mathlib provides Nat.Prime, the zero-based Nat.nth enumeration and Real.sqrt on the real casts of the primes.",
+      "hypotheses": "The manuscript uses n at least one and the shift clause uses k at least one, so both one-based prime indices are positive.",
+      "nonvacuity": "Infinitely many primes supply a prime at each finite natural enumeration index, including the zero index.",
+      "quantifiers": "The prime notation applies at every positive integer index n and at n+k for each positive shift k in the sequence definition.",
+      "scope_and_credit": "NAME and OFFSET of OEIS A079063 give the sequence and its indexing used in Cloitre’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded as a shift. If the real difference equals one, the strict comparison also excludes that candidate.",
+      "clause": "least-positive-shift",
+      "conclusion": "cloitreA079063 n is the first qualifying shift, giving the a(n) that the manuscript and the OEIS NAME define.",
+      "definitions": "The natural infimum sInf of this nonempty set is its least element. Both occurrences of Nat.nth use the corresponding one-based prime indices.",
+      "dependencies": "The encoding uses the least-element property of sInf for nonempty subsets of the natural numbers and real square roots of primes.",
+      "hypotheses": "A shift qualifies when k is positive and the real square root of p_{n+k} minus that of p_n strictly exceeds one.",
+      "nonvacuity": "For each positive n, later primes exceed (sqrt(p_n) + 1)^2, providing a qualifying shift and hence a natural minimum.",
+      "quantifiers": "For each fixed positive n the witness set ranges over natural shifts k, and the predicate 0 < k keeps exactly the positive integers.",
+      "scope_and_credit": "Cloitre’s OEIS A079063 NAME gives the least-shift definition. The Lean encoding expresses that same definition directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same existence argument applies at n = 1. Choosing a prime strictly above the squared threshold also suffices when that threshold is an integer.",
+      "clause": "existence-of-minimum",
+      "conclusion": "The witness set is nonempty for every positive n, so sInf represents the genuine least qualifying shift in the manuscript.",
+      "definitions": "The manuscript calls this the minimum. Lean applies sInf to the natural shifts satisfying the strict square-root test at the fixed n.",
+      "dependencies": "This uses the infinitude of primes, the increasing enumeration and monotonicity of real square root on nonnegative inputs.",
+      "hypotheses": "Unboundedness is an unconditional property of the enumerated primes, which is the reason the target needs no premise for it.",
+      "nonvacuity": "The increasing, unbounded prime sequence eventually exceeds (sqrt(p_n) + 1)^2 for every fixed positive n.",
+      "quantifiers": "For every positive integer n there exists a qualifying positive shift k. The choice of k is allowed to depend on n.",
+      "scope_and_credit": "This well-definedness argument applies to Cloitre’s sequence as fixed by the OEIS NAME and OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff is included. A Lean witness N may be zero, and max(N, 1) works with the same c. Every positive integer cutoff is already a natural witness.",
+      "clause": "eventual-strict-bound",
+      "conclusion": "Lean’s c * Real.sqrt n < cloitreA079063 n gives the manuscript’s strict comparison a(n) > c sqrt(n).",
+      "definitions": "Real.sqrt n uses the real cast of the index n. The least shift cloitreA079063 n is also cast to the reals for the comparison.",
+      "dependencies": "The comparison uses Mathlib’s real square root, multiplication and natural-number coercions. The separate upstream result supplies the disproof.",
+      "hypotheses": "The witnesses satisfy c > 0 and the tail condition n ≥ N. Raising a natural cutoff to max(N, 1) gives the manuscript’s positive cutoff.",
+      "nonvacuity": "Every finite cutoff admits positive indices beyond it, and the sequence has a well-defined minimum at each of those indices.",
+      "quantifiers": "Choose one real c > 0 and one natural cutoff N, then quantify over every n at or beyond N. The same c applies throughout that tail.",
+      "scope_and_credit": "Benoit Cloitre proposed the eventual positive lower bound in OEIS A079063. TrureTuring contributors supply the formal disproof at the fixed commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c9c6b38adcb53c1e469d57848ba38c2b70d71e314df60192e9d4fbc629a17d2",
+  "repository": "lean4human/L4H-20261210-101348-2E7C-CloitreA079063EventualLowerBound",
+  "reviewer_operation": "site-review-sD1w1MWQ1MfiOGGE5ElLvDksiYhPNdxb77X30l5x8uc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives one question. It specifies one-based prime indexing, defines the least positive shift with a strict square-root test, explains why the minimum exists, and asks for a positive constant with a strict bound at every sufficiently large index. The four clauses cover these obligations and are anchored to the frozen README and Target.lean. OEIS A079063 NAME, OFFSET and FORMULA supply the same objects and quantified claim. The suggested c = 0.4 specializes the existence claim. The next sentence gives numerical limit conjectures with their own source coordinates.",
+  "source_digest": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b",
+  "target_id": "proposition"
+}
