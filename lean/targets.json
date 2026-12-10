@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101348-2E7C-CloitreA079063EventualLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_n$ be the $n$th prime, with $p_1=2$. For every integer $n\\ge 1$, let\n$$\na(n)=\\min\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}:\\sqrt{p_{n+k}}-\\sqrt{p_n}>1\\bigr\\}.\n$$\nDo there exist a real constant $c>0$ and an integer $N\\ge 1$ such that $a(n)>c\\sqrt{n}$ for every integer $n\\ge N$?",
+          "title": "Cloitre’s eventual square-root lower-bound conjecture for OEIS A079063",
+          "value": "The number $a(n)-1$ counts the primes in $(p_n,(\\sqrt{p_n}+1)^2]$. The conjecture would give a lower bound on this count of order $\\sqrt{n}$, with the same positive constant for all sufficiently large $n$."
+        },
+        "zh": {
+          "statement": "令 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。对每个整数 $n\\ge 1$，令\n$$\na(n)=\\min\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}:\\sqrt{p_{n+k}}-\\sqrt{p_n}>1\\bigr\\}.\n$$\n是否存在实常数 $c>0$ 和整数 $N\\ge 1$，使每个整数 $n\\ge N$ 都满足 $a(n)>c\\sqrt{n}$？",
+          "title": "Cloitre 的 OEIS A079063 平方根量级渐近下界猜想",
+          "value": "$a(n)-1$ 等于区间 $(p_n,(\\sqrt{p_n}+1)^2]$ 内的素数个数。若该猜想成立，这个计数对所有充分大的 $n$ 都有 $\\sqrt{n}$ 量级的下界，且下界的系数为同一个正常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoit Cloitre"
+        ],
+        "locator": "A079063, FORMULA, first sentence, beginning “Conjecture: there is a constant c>0”. NAME gives the least-index definition and OFFSET starts the sequence at 1.",
+        "path": "README.md",
+        "prior_credit": "Cloitre proposed the lower bound and suggested c = 0.4. The fixed TrureTuring declaration refutes the existence of any such positive constant. This also excludes the proposed positive lower limit.\n\nCloitre 提出该下界，并建议取 c = 0.4。TrureTuring 的固定 Lean 声明否证了这类正常数的存在性，也排除了原文所提的正下极限。",
+        "revision": "e46637eb0d4eb9643ff6f716f756f819b421b8f2",
+        "sha256": "48c3841318085f899cb1b2769060643bc96433e2dd92a8cc19018e68a3b5493b"
+      },
+      "state": "preparing",
+      "target_digest": "31195399c04ad2d86a111f4a6a21c4ca9820f51d419427f04e2b2e174d29f573"
+    }
+  }
 }
